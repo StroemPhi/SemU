@@ -2,9 +2,9 @@
 ![Build Status](https://github.com/StroemPhi/SemU/actions/workflows/qc.yml/badge.svg)
 # Semantic Units Ontology
 
-Description: The Semantic Units Ontology is formal description of the theory developed by Lars Vogt in 'The Semantic Units Framework, a technology-agnostic representational approach to FAIR and CLEAR knowledge infrastructures' - https://doi.org/10.1038/s41597-026-07588-3 
+The Semantic Units Ontology is formal description of the theory developed by Lars Vogt in 'The Semantic Units Framework, a technology-agnostic representational approach to FAIR and CLEAR knowledge infrastructures' - https://doi.org/10.1038/s41597-026-07588-3 
 
-More information can be found at http://obofoundry.org/ontology/semu
+More information can be found at: TBD
 
 ## Versions
 
