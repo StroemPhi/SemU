@@ -1,0 +1,35 @@
+## ontology metadata ##
+id: semu
+title: Semantic Units Ontology
+description: "The Semantic Units Ontology is formal description of the theory developed by Lars Vogt in 'The Semantic Units Framework, a technology-agnostic representational approach to FAIR and CLEAR knowledge infrastructures' - https://doi.org/10.1038/s41597-026-07588-3 "
+contact:  philip.stroemert@tib.eu
+creators: 
+  - https://orcid.org/0000-0002-1595-3213
+  - https://orcid.org/0000-0002-8280-0487
+license: https://creativecommons.org/licenses/by/4.0/
+
+## general ODK Settings ##
+repo: SemU
+git_main_branch: main
+github_org: StroemPhi
+ci:
+  - github_actions
+documentation:
+  documentation_system: mkdocs
+use_mappings: true
+export_formats:
+  - owl
+reasoner: ELK
+release_artefacts:
+  - full
+  - base
+robot_java_args: '-Xmx16G'  # max RAM to be used by Robot in ODK
+
+
+## SemU specific Settings ##
+
+#import_group:
+#  products:
+#    - id: ro
+#      use_base: true
+#      slme_individuals: exclude

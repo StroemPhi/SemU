@@ -1,0 +1,341 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix semu: <http://example.org/semu#> .
+# ------------------------------------------------------------------
+# Ontology Metadata
+# ------------------------------------------------------------------
+semu:ontology a owl:Ontology ;
+    dcterms:title "Semantic Units Ontology" ;
+    dcterms:creator "Lars Vogt", "Philip Strömert" ;
+    dcterms:description "The Semantic Units Ontology is formal description of the theory developed by Lars Vogt in 'The Semantic Units Framework, a technology-agnostic representational approach to FAIR and CLEAR knowledge infrastructures' - https://doi.org/10.1038/s41597-026-07588-3 " ;
+    dcterms:created "2026-12-02"^^xsd:date ;
+    owl:versionInfo "first draft" .
+
+# ------------------------------------------------------------------
+# TBOX: Classes
+# ------------------------------------------------------------------
+
+# --- Abstract Root ---
+semu:SemanticUnit a owl:Class ;
+    rdfs:label "Semantic Unit" ;
+    rdfs:comment "The abstract root for all semantic units." .
+
+# --- Statement Semantic Units ---
+semu:StatementUnit a owl:Class ;
+    rdfs:subClassOf semu:SemanticUnit ;
+    rdfs:label "Statement Semantic Unit" ;
+    rdfs:comment "A Semantic Unit that expresses the smallest carrier of semantically meaningful content, corresponding to a single coherent proposition or statement." .
+semu:LexicalStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Lexical Statement Semantic Unit" ;
+    rdfs:comment "A StatementUnit that expresses statements about linguistic entities, labels, synonyms, or the categorization of resources." .
+semu:IdentificationUnit a owl:Class ;
+    rdfs:subClassOf semu:LexicalStatementUnit ;
+    rdfs:label "Identification Semantic Unit" ;
+    rdfs:comment "A Lexical Statement Semantic Unit that expresses the classification of a resource into a specific representational category." .
+semu:NamedIndividualIdentificationUnit a owl:Class ;
+    rdfs:subClassOf semu:IdentificationUnit ;
+    rdfs:label "Named-individual Identification Semantic Unit" ;
+    rdfs:comment "An Identification Semantic Unit that expresses the identification of a resource as a specific named individual of a target class." .
+semu:SomeInstanceIdentificationUnit a owl:Class ;
+    rdfs:subClassOf semu:IdentificationUnit ;
+    rdfs:label "Some-instance Identification Semantic Unit" ;
+    rdfs:comment "An Identification Semantic Unit that expresses the identification of a resource as an existential instance (at least one) of a target class." .
+semu:MostInstancesIdentificationUnit a owl:Class ;
+    rdfs:subClassOf semu:IdentificationUnit ;
+    rdfs:label "Most-instances Identification Semantic Unit" ;
+    rdfs:comment "An Identification Semantic Unit that expresses the identification of a resource as a prototypical instance (typical subset) of a target class." .
+semu:EveryInstanceIdentificationUnit a owl:Class ;
+    rdfs:subClassOf semu:IdentificationUnit ;
+    rdfs:label "Every-instance Identification Semantic Unit" ;
+    rdfs:comment "An Identification Semantic Unit that expresses the identification of a resource as a distributive universal instance (each member) of a target class." .
+semu:AllInstancesIdentificationUnit a owl:Class ;
+    rdfs:subClassOf semu:IdentificationUnit ;
+    rdfs:label "All-instances Identification Semantic Unit" ;
+    rdfs:comment "An Identification Semantic Unit that expresses the identification of a resource as a collective universal instance (entire population) of a target class." .
+semu:ClassIdentificationUnit a owl:Class ;
+    rdfs:subClassOf semu:IdentificationUnit ;
+    rdfs:label "Class Identification Semantic Unit" ;
+    rdfs:comment "An Identification Semantic Unit that expresses the reference to an ontology class including its label, identifier, and source metadata." .
+semu:AssertionalStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Assertional Statement Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses concrete claims about named individuals intended to be true or false (what is the case)." .
+semu:ExistentialStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Existential Statement Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses claims that at least one instance of a class satisfies a condition (what can be the case)." .
+semu:PrototypicalStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:ExistentialStatementUnit ;
+    rdfs:label "Prototypical Statement Semantic Unit" ;
+    rdfs:comment "An Existential Statement Semantic Unit that expresses claims about what is typically but not universally the case for a class (statistical regularities)." .
+semu:UniversalStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Universal Statement Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses generalizations that necessarily hold for all instances of a class (laws, definitions)." .
+semu:ClassBasedUniversalStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:UniversalStatementUnit ;
+    rdfs:label "Class-based Universal Statement Semantic Unit" ;
+    rdfs:comment "An Universal Statement Semantic Unit that expresses relationships between classes using ontology constructs (e.g., subClassOf)." .
+semu:QuantifiedUniversalStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:UniversalStatementUnit ;
+    rdfs:label "Quantified Universal Statement Semantic Unit" ;
+    rdfs:comment "An Universal Statement Semantic Unit that expresses generalizations using every-instance or all-instances resources as subjects." .
+semu:NegationUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Negation Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses the inversion of semantic polarity for a statement, indicating that a property does not hold or a relation is absent." .
+semu:AbsenceStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:NegationUnit ;
+    rdfs:label "Absence Statement Semantic Unit" ;
+    rdfs:comment "A Negation Semantic Unit that expresses the specific negation indicating a part or property is missing from an entity." .
+semu:CardinalityRestrictionUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Cardinality Restriction Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses Expresses quantitative constraints (exactly, at most, at least) attached directly to instance-quantified resources." .
+semu:QuestionUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Question Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses an interrogative statement derived from underspecifying a source statement unit to represent information needs." .
+semu:DirectiveUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Directive Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses prescriptive knowledge (what ought to be done) rather than descriptive facts." .
+semu:AssertionalDirectiveUnit a owl:Class ;
+    rdfs:subClassOf semu:DirectiveUnit ;
+    rdfs:label "Assertional Directive Semantic Unit" ;
+    rdfs:comment "A Directive Semantic Unit that expresses a prescription for a specific entity to achieve a state." .
+semu:ExistentialDirectiveUnit a owl:Class ;
+    rdfs:subClassOf semu:DirectiveUnit ;
+    rdfs:label "Existential Directive Semantic Unit" ;
+    rdfs:comment "A Directive Semantic Unit that expresses a prescription for some entity to satisfy a condition." .
+semu:PrototypicalDirectiveUnit a owl:Class ;
+    rdfs:subClassOf semu:DirectiveUnit ;
+    rdfs:label "Prototypical Directive Semantic Unit" ;
+    rdfs:comment "A Directive Semantic Unit that expresses a prescription for most entities to meet a requirement." .
+semu:UniversalDirectiveUnit a owl:Class ;
+    rdfs:subClassOf semu:DirectiveUnit ;
+    rdfs:label "Universal Directive Semantic Unit" ;
+    rdfs:comment "A Directive Semantic Unit that expresses a prescription for all entities to conform to a rule." .
+semu:SpatioTemporalStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Spatio-Temporal Statement Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses contextual qualifiers regarding time, space, or sequence." .
+semu:TimeIndexStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:SpatioTemporalStatementUnit ;
+    rdfs:label "Time-index Statement Semantic Unit" ;
+    rdfs:comment "A Spatio-Temporal Statement Semantic Unit that expresses a specific time point or interval." .
+semu:GeoIndexStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:SpatioTemporalStatementUnit ;
+    rdfs:label "Geo-index Statement Semantic Unit" ;
+    rdfs:comment "A Spatio-Temporal Statement Semantic Unit that expresses a specific location, coordinate, or region." .
+semu:TimeOrderStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:SpatioTemporalStatementUnit ;
+    rdfs:label "Time-order Statement Semantic Unit" ;
+    rdfs:comment "A Spatio-Temporal Statement Semantic Unit that expresses a specific position within an ordered sequence." .
+semu:EpistemicUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Epistemic Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses an agent's stance (belief, doubt, rejection) toward a target statement." .
+semu:PositiveEpistemicUnit a owl:Class ;
+    rdfs:subClassOf semu:EpistemicUnit ;
+    rdfs:label "Positive Epistemic Semantic Unit" ;
+    rdfs:comment "An Epistemic Semantic Unit that expresses affirmation or belief in a statement." .
+semu:NegativeEpistemicUnit a owl:Class ;
+    rdfs:subClassOf semu:EpistemicUnit ;
+    rdfs:label "Negative Epistemic Semantic Unit" ;
+    rdfs:comment "An Epistemic Semantic Unit that expresses disbelief or rejection of a statement." .
+semu:AgnosticEpistemicUnit a owl:Class ;
+    rdfs:subClassOf semu:EpistemicUnit ;
+    rdfs:label "Agnostic Epistemic Semantic Unit" ;
+    rdfs:comment "An Epistemic Semantic Unit that expresses uncertainty or lack of commitment regarding a statement." .
+semu:ReferentialEpistemicUnit a owl:Class ;
+    rdfs:subClassOf semu:EpistemicUnit ;
+    rdfs:label "Referential Epistemic Semantic Unit" ;
+    rdfs:comment "An Epistemic Semantic Unit that expresses a belief about another agent's belief (second-order attitude)." .
+semu:PositiveReferentialEpistemicUnit a owl:Class ;
+    rdfs:subClassOf semu:ReferentialEpistemicUnit ;
+    rdfs:label "Positive Referential Epistemic Semantic Unit" ;
+    rdfs:comment "A Referential Epistemic Semantic Unit that expresses the assertion that an agent believes a statement." .
+semu:NegativeReferentialEpistemicUnit a owl:Class ;
+    rdfs:subClassOf semu:ReferentialEpistemicUnit ;
+    rdfs:label "Negative Referential Epistemic Semantic Unit" ;
+    rdfs:comment "A Referential Epistemic Semantic Unit that expresses the denial that an agent believes a statement." .
+semu:AgnosticReferentialEpistemicUnit a owl:Class ;
+    rdfs:subClassOf semu:ReferentialEpistemicUnit ;
+    rdfs:label "Agnostic Referential Epistemic Semantic Unit" ;
+    rdfs:comment "A Referential Epistemic Semantic Unit that expresses uncertainty about an agent's belief." .
+
+# --- Complex Statement Unit ---
+semu:ComplexStatementUnit a owl:Class ;
+    rdfs:subClassOf semu:StatementUnit ;
+    rdfs:label "Complex Statement Unit" ;
+    rdfs:comment "A Statement Unit that expresses a higher-order statement that references one or more other statement units as subjects or objects (statements about statements)." .
+semu:ConditionalUnit a owl:Class ;
+    rdfs:subClassOf semu:ComplexStatementUnit ;
+    rdfs:label "Conditional Semantic Unit" ;
+    rdfs:comment "A Complex Statement Unit that expresses a logical relationship between an if-clause (condition) and a then-clause (consequence)." .
+semu:DirectiveConditionalUnit a owl:Class ;
+    rdfs:subClassOf semu:ConditionalUnit ;
+    rdfs:label "Directive Conditional Unit" ;
+    rdfs:comment "A Conditional Unit that expresses a prescriptive action dependent on a factual condition." .
+semu:LogicalArgumentUnit a owl:Class ;
+    rdfs:subClassOf semu:ConditionalUnit ;
+    rdfs:label "Logical Argument Unit" ;
+    rdfs:comment "A Complex Semantic Unit that expresses the structure of reasoning linking premises to a conclusion." .
+semu:DeductionUnit a owl:Class ;
+    rdfs:subClassOf semu:LogicalArgumentUnit ;
+    rdfs:label "Deduction Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:InductionUnit a owl:Class ;
+    rdfs:subClassOf semu:LogicalArgumentUnit ;
+    rdfs:label "Induction Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:AbductionUnit a owl:Class ;
+    rdfs:subClassOf semu:LogicalArgumentUnit ;
+    rdfs:label "Abduction Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+
+semu:TimeIndexedUnit a owl:Class ;
+    rdfs:subClassOf semu:ComplexStatementUnit ;
+    rdfs:label "Time-indexed Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:GeoIndexedUnit a owl:Class ;
+    rdfs:subClassOf semu:ComplexStatementUnit ;
+    rdfs:label "Geo-indexed Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:TimeOrderedUnit a owl:Class ;
+    rdfs:subClassOf semu:ComplexStatementUnit ;
+    rdfs:label "Time-ordered Semantic Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+
+
+# --- Compound Semantic Units ---
+semu:CompoundUnit a owl:Class ;
+    rdfs:subClassOf semu:SemanticUnit ;
+    rdfs:label "Compound Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+
+semu:ItemUnit a owl:Class ;
+    rdfs:subClassOf semu:CompoundUnit ;
+    rdfs:label "Item Unit" ;
+    rdfs:comment "A Compound Unit that expresses xxxxxxx" .
+semu:UniversalItemUnit a owl:Class ;
+    rdfs:subClassOf semu:ItemUnit ;
+    rdfs:label "Universal Item Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:UniversalItemGroupUnit a owl:Class ;
+    rdfs:subClassOf semu:ItemUnit ;
+    rdfs:label "Universal Item Group Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:ClassProfileUnit a owl:Class ;
+    rdfs:subClassOf semu:CompoundUnit ;
+    rdfs:label "Class Profile Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:StandardInformationUnit a owl:Class ;
+    rdfs:subClassOf semu:CompoundUnit ;
+    rdfs:label "Standard Information Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:CompoundQuestionUnit a owl:Class ;
+    rdfs:subClassOf semu:CompoundUnit ;
+    rdfs:label "Compound Question Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:GranularityTreeUnit a owl:Class ;
+    rdfs:subClassOf semu:CompoundUnit ;
+    rdfs:label "Granularity Tree Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+
+# --- Instance-Quantified Resources (Classes for resources) ---
+semu:SomeInstanceResource a owl:Class ;
+    rdfs:label "Some-instance Resource" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:MostInstancesResource a owl:Class ;
+    rdfs:label "Most-instances Resource" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:EveryInstanceResource a owl:Class ;
+    rdfs:label "Every-instance Resource" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:AllInstancesResource a owl:Class ;
+    rdfs:label "All-instances Resource" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+
+# --- Boolean Semantic Units ---
+semu:BooleanUnit a owl:Class ;
+    rdfs:subClassOf semu:SemanticUnit ;
+    rdfs:label "Boolean Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:BooleanAndUnit a owl:Class ;
+    rdfs:subClassOf semu:BooleanUnit ;
+    rdfs:label "Boolean AND Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:BooleanOrUnit a owl:Class ;
+    rdfs:subClassOf semu:BooleanUnit ;
+    rdfs:label "Boolean OR Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:BooleanXorUnit a owl:Class ;
+    rdfs:subClassOf semu:BooleanUnit ;
+    rdfs:label "Boolean XOR Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:BooleanNotUnit a owl:Class ;
+    rdfs:subClassOf semu:BooleanUnit ;
+    rdfs:label "Boolean NOT Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+semu:BooleanEqualUnit a owl:Class ;
+    rdfs:subClassOf semu:BooleanUnit ;
+    rdfs:label "Boolean EQUAL Unit" ;
+    rdfs:comment "A Statement Semantic Unit that expresses xxxxxxx" .
+
+# ------------------------------------------------------------------
+# RBOX: Object Properties
+# ------------------------------------------------------------------
+semu:hasAssociatedSemanticUnit a owl:ObjectProperty ;
+    rdfs:label "has associated semantic unit" ;
+    rdfs:comment "Expresses the association of a compound or complex unit to its constituent semantic units." ;
+    rdfs:domain semu:ComplexStatementUnit ;
+    rdfs:range semu:SemanticUnit .
+semu:hasCaseStatement a owl:ObjectProperty ;
+    rdfs:label "has case statement" ;
+    rdfs:comment "Expresses the association of a logical argument unit to its case premise (particular fact)." ;
+    rdfs:subPropertyOf semu:hasAssociatedSemanticUnit ;
+    rdfs:domain semu:LogicalArgumentUnit ;
+    rdfs:range semu:StatementUnit .
+semu:hasRuleStatement a owl:ObjectProperty ;
+    rdfs:label "has rule statement" ;
+    rdfs:comment "Expresses the association of a logical argument unit to its rule premise (general principle)." ;
+    rdfs:subPropertyOf semu:hasAssociatedSemanticUnit ;
+    rdfs:domain semu:LogicalArgumentUnit ;
+    rdfs:range semu:StatementUnit .
+semu:hasResultStatement a owl:ObjectProperty ;
+    rdfs:label "has result statement" ;
+    rdfs:comment "Expresses the association of a logical argument unit to its result/conclusion." ;
+    rdfs:subPropertyOf semu:hasAssociatedSemanticUnit ;
+    rdfs:domain semu:LogicalArgumentUnit ;
+    rdfs:range semu:StatementUnit .
+semu:isIfOfThen a owl:ObjectProperty ;
+    rdfs:label "is if of then" ;
+    rdfs:comment "Expresses the association of the condition (if-clause) to the consequence (then-clause) within a conditional unit." ;
+    rdfs:domain semu:StatementUnit ;
+    rdfs:range semu:StatementUnit .
+semu:hasAssociatedStandardInformationUnit a owl:ObjectProperty ;
+    rdfs:label "has associated standard information unit" ;
+    rdfs:comment "Expresses the association of an entity to its standardized view representation." ;
+    rdfs:range semu:StandardInformationUnit .
+semu:hasEpistemicAgent a owl:ObjectProperty ;
+    rdfs:label "has epistemic agent" ;
+    rdfs:comment "Expresses the association of a person or agent to a target statement unit within an Epistemic Semantic Unit." ;
+    rdfs:domain semu:EpistemicUnit ;
+    rdfs:range foaf:Agent . # Assuming FOAF for agents
+semu:hasTargetEpistemicUnit a owl:ObjectProperty ;
+    rdfs:label "has target epistemic unit" ;
+    rdfs:comment "Expresses the association of an agent to another epistemic unit (belief about a belief) within a Referential Epistemic Semantic Unit." ;
+    rdfs:domain semu:ReferentialEpistemicUnit ;
+    rdfs:range semu:EpistemicUnit .
+semu:hasBooleanOperator a owl:DatatypeProperty ;
+    rdfs:label "has boolean operator" ;
+    rdfs:comment "Expresses the specific logical operation (AND, OR, XOR, NOT, EQUAL) connecting multiple resources within a Boolean Semantic Unit. Context: Interconnects multiple statement units or resources as operands. Range: Logical Operator Value." ;
+    rdfs:domain semu:BooleanUnit ;
+    rdfs:range xsd:string .
